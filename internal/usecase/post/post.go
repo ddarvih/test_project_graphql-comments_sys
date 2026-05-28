@@ -8,6 +8,7 @@ import (
 	"github.com/ddarvih/comments-sys/internal/domain"
 )
 
+//go:generate go run go.uber.org/mock/mockgen -destination=mocks/mock_repo.go -package=mocks . Repository
 type Repository interface {
 	Create(ctx context.Context, p domain.Post) (*domain.Post, error)
 	GetByID(ctx context.Context, id string) (*domain.Post, error)

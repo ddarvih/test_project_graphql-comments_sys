@@ -10,10 +10,12 @@ import (
 	"github.com/ddarvih/comments-sys/internal/pubsub"
 )
 
+//go:generate go run go.uber.org/mock/mockgen -destination=mocks/mock_post_repo.go -package=mocks . PostRepository
 type PostRepository interface {
 	GetByID(ctx context.Context, id string) (*domain.Post, error)
 }
 
+//go:generate go run go.uber.org/mock/mockgen -destination=mocks/mock_repo.go -package=mocks . Repository
 type Repository interface {
 	Create(ctx context.Context, comment domain.Comment) (*domain.Comment, error)
 	GetByID(ctx context.Context, id string) (*domain.Comment, error)

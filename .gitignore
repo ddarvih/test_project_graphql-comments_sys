@@ -1,3 +1,5 @@
 .idea/
 task.txt
 *.exe
+internal/usecase/comment/mocks/
+internal/usecase/post/mocks/
