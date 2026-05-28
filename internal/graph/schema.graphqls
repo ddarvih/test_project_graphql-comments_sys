@@ -1,0 +1,61 @@
+type Post {
+  id:               ID!
+  title:            String!
+  content:          String!
+  authorId:         ID!
+  commentsDisabled: Boolean!
+  createdAt:        String!
+}
+
+type Comment {
+  id:        ID!
+  postId:    ID!
+  parentId:  ID
+  authorId:  ID!
+  content:   String!
+  depth:     Int!
+  createdAt: String!
+  replies(pageToken: String, limit: Int): CommentPage!
+}
+
+type PostPage {
+  items:       [Post!]!
+  nextToken:   String
+  hasNextPage: Boolean!
+}
+
+type CommentPage {
+  items:       [Comment!]!
+  nextToken:   String
+  hasNextPage: Boolean!
+}
+
+type Query {
+  posts(pageToken: String, limit: Int):                 PostPage!
+  post(id: ID!):                                        Post
+  comment(id: ID!):                                     Comment
+  comments(postId: ID!, pageToken: String, limit: Int): CommentPage!
+}
+
+type Mutation {
+  createPost(input: CreatePostInput!):             Post!
+  createComment(input: CreateCommentInput!):       Comment!
+  disableComments(postId: ID!, authorId: ID!):     Post!
+}
+
+type Subscription {
+  commentAdded(postId: ID!): Comment!
+}
+
+input CreatePostInput {
+  title:    String!
+  content:  String!
+  authorId: ID!
+}
+
+input CreateCommentInput {
+  postId:   ID!
+  parentId: ID
+  authorId: ID!
+  content:  String!
+}

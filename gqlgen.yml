@@ -1,0 +1,22 @@
+schema:
+  - internal/graph/schema.graphqls
+
+exec:
+  filename: internal/graph/generated/generated.go
+  package: generated
+
+model:
+  filename: internal/graph/model/models_gen.go
+  package: model
+
+resolver:
+  layout: follow-schema
+  dir: internal/graph/controller
+  package: controller
+  filename_template: "{name}.go"
+
+models:
+  Comment:
+    fields:
+      replies:
+        resolver: true

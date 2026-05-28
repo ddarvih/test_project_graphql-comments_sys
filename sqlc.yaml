@@ -1,0 +1,37 @@
+version: "2"
+sql:
+  - engine: postgresql
+    queries: internal/repository/postgres/post/queries.sql
+    schema: internal/repository/postgres/migrations
+    gen:
+      go:
+        package: sqlc
+        out: internal/repository/postgres/post/sqlc
+        overrides:
+          - db_type: "uuid"
+            go_type:
+              import: "github.com/google/uuid"
+              type: "UUID"
+          - db_type: "uuid"
+            nullable: true
+            go_type:
+              import: "github.com/jackc/pgx/v5/pgtype"
+              type: "UUID"
+
+  - engine: postgresql
+    queries: internal/repository/postgres/comment/queries.sql
+    schema: internal/repository/postgres/migrations
+    gen:
+      go:
+        package: sqlc
+        out: internal/repository/postgres/comment/sqlc
+        overrides:
+          - db_type: "uuid"
+            go_type:
+              import: "github.com/google/uuid"
+              type: "UUID"
+          - db_type: "uuid"
+            nullable: true
+            go_type:
+              import: "github.com/jackc/pgx/v5/pgtype"
+              type: "UUID"
